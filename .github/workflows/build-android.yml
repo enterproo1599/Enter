@@ -73,7 +73,7 @@ jobs:
           MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
         shell: bash
         run: |
-          if [ -n "${GOOGLE_SERVICES_JSON_BASE64:-}" ] && [ ! -f app/google-services.json ]; then
+          if [ -n "${GOOGLE_SERVICES_JSON_BASE64:-}" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n' | base64 -d > app/google-services.json
             echo "Restored app/google-services.json from GitHub Secret."
           else
