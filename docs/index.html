@@ -212,23 +212,25 @@
       <a
         id="direct-download-btn"
         class="btn-primary"
-        href="https://github.com/enterproo1599/New-/releases/latest/download/Pivot-debug.apk"
+        href="https://github.com/enterproo1599/Enter/releases/latest/download/Pivot-debug.apk"
       >
         تحميل Pivot-debug.apk الآن
       </a>
 
       <div class="secondary-links">
         <a
+          id="releases-link"
           class="btn-secondary"
-          href="https://github.com/enterproo1599/New-/releases/latest"
+          href="https://github.com/enterproo1599/Enter/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
         >
           صفحة الإصدارات (GitHub Releases)
         </a>
         <a
+          id="actions-link"
           class="btn-secondary"
-          href="https://github.com/enterproo1599/New-/actions"
+          href="https://github.com/enterproo1599/Enter/actions"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -255,7 +257,19 @@
 
   <script>
     (async function loadLatestRelease() {
-      const apiUrl = "https://api.github.com/repos/enterproo1599/New-/releases/latest";
+      let owner = "enterproo1599";
+      let repo = "Enter";
+      if (window.location.hostname.endsWith(".github.io")) {
+        owner = window.location.hostname.split(".")[0] || owner;
+        const segs = window.location.pathname.split("/").filter(Boolean);
+        if (segs.length > 0) repo = segs[0];
+      }
+      const baseRepoUrl = `https://github.com/${owner}/${repo}`;
+      document.getElementById("direct-download-btn").href = `${baseRepoUrl}/releases/latest/download/Pivot-debug.apk`;
+      document.getElementById("releases-link").href = `${baseRepoUrl}/releases/latest`;
+      document.getElementById("actions-link").href = `${baseRepoUrl}/actions`;
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
       try {
         const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
         if (!res.ok) return;

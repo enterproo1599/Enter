@@ -18,6 +18,6 @@
 
 ## التحميل المباشر من GitHub (بعد عمل Push)
 
-- **بوابة التحميل:** https://enterproo1599.github.io/New-/
-- **ملف الـ APK الجاهز (Releases):** https://github.com/enterproo1599/New-/releases/latest
-- **بناءات GitHub Actions:** https://github.com/enterproo1599/New-/actions
+- **بوابة التحميل:** https://enterproo1599.github.io/Enter/
+- **ملف الـ APK الجاهز (Releases):** https://github.com/enterproo1599/Enter/releases/latest
+- **بناءات GitHub Actions:** https://github.com/enterproo1599/Enter/actions
