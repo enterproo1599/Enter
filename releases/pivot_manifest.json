@@ -2,8 +2,8 @@
   "appName": "Pivot",
   "packageName": "com.aistudio.siteprogress.kmzpro",
   "outputFile": "Pivot-debug.apk",
-  "totalBytes": 44104320,
-  "sha256": "1219bf86efb032846443632460ce56b8e4df6c40de465f9cd15c81912b9dccee",
+  "totalBytes": 44104329,
+  "sha256": "5018ddecd2499a5355246d8cb45af3f52a56fda1570a5738ec13a2e7e7ed09d1",
   "chunkSize": 4194304,
   "parts": [
     {
@@ -19,7 +19,7 @@
     {
       "file": "pivot_part_03.bin",
       "bytes": 4194304,
-      "sha256": "5c8f14904118c31ecf198233f9815541c7df2c32585b5147277685b4e3e5ce89"
+      "sha256": "6dcc1abe57f7396783ee68c41d1566b212933811b7a1322b0ba0b0ef9d9ab0c1"
     },
     {
       "file": "pivot_part_04.bin",
@@ -44,7 +44,7 @@
     {
       "file": "pivot_part_08.bin",
       "bytes": 4194304,
-      "sha256": "fde708aae557e66a5b58bd322683935100dd261617cbaf3c94257f36e97cf5f7"
+      "sha256": "3a4265f8effc6d4a04cb67c10dcc208c0abf92d3e4dc776656b007fe1cb24142"
     },
     {
       "file": "pivot_part_09.bin",
@@ -58,8 +58,8 @@
     },
     {
       "file": "pivot_part_11.bin",
-      "bytes": 2161280,
-      "sha256": "6a5f03c28a4974816103314271f6cbd9cdd6ca9c6cd6227115fbd4191885143d"
+      "bytes": 2161289,
+      "sha256": "71bdd5a637adaf1a5ef663e4e0852a6e5ced11156d8c23b42458205b6084fb42"
     }
   ]
 }

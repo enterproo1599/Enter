@@ -44,7 +44,7 @@ class CloudSyncRepository(
 ) {
     constructor(context: Context) : this(
         db = FirebaseAvailability.safeFirestore(context),
-        auth = FirebaseAvailability.safeAuth()
+        auth = FirebaseAvailability.safeAuth(context)
     )
 
     private fun requireDb(): FirebaseFirestore {

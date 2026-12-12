@@ -470,9 +470,14 @@ fun onGoogleSignInClicked(
     onError: (String) -> Unit,
     onCancelled: () -> Unit
 ) {
-    val firebaseAuth = FirebaseAvailability.safeAuth()
+    val firebaseAuth = FirebaseAvailability.safeAuth(context)
     if (firebaseAuth == null) {
-        onError("خدمات السحابة غير مفعّلة في هذا البناء (google-services.json غير مدمج). استخدم الدخول بالكود.")
+        val msg = if (FirebaseAvailability.hasGoogleServicesResources(context)) {
+            "تعذر تهيئة خدمات Firebase في هذه الجلسة. أعد تشغيل التطبيق أو تحقق من اتصال Google Play Services."
+        } else {
+            "خدمات السحابة غير مفعّلة في هذا البناء (google-services.json غير مدمج). استخدم الدخول بالكود."
+        }
+        onError(msg)
         return
     }
     val clientId = resolveGoogleWebClientId(context)

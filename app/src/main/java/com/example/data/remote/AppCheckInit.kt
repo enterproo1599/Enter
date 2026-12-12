@@ -8,6 +8,7 @@ import com.example.BuildConfig
 import com.example.R
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.recaptcha.RecaptchaAppCheckProviderFactory
@@ -36,18 +37,39 @@ object AppCheckDiagnostics {
 
 /**
  * Safe accessor for Firebase SDK singletons.
- * Prevents crashes when an APK is built without google-services.json (e.g. open CI artifacts).
+ * Ensures FirebaseApp is initialized from generated google-services.json string resources.
  */
 object FirebaseAvailability {
+    fun hasGoogleServicesResources(context: Context): Boolean {
+        val appCtx = context.applicationContext ?: context
+        val pkg = appCtx.packageName
+        val appIdRes = appCtx.resources.getIdentifier("google_app_id", "string", pkg)
+        val apiKeyRes = appCtx.resources.getIdentifier("google_api_key", "string", pkg)
+        if (appIdRes == 0 || apiKeyRes == 0) return false
+        val appId = runCatching { appCtx.getString(appIdRes) }.getOrNull().orEmpty()
+        val apiKey = runCatching { appCtx.getString(apiKeyRes) }.getOrNull().orEmpty()
+        return appId.isNotBlank() && apiKey.isNotBlank()
+    }
+
     fun ensureInitialized(context: Context): Boolean {
-        return runCatching {
+        return try {
             val appCtx = context.applicationContext ?: context
             if (FirebaseApp.getApps(appCtx).isNotEmpty()) {
-                true
-            } else {
-                FirebaseApp.initializeApp(appCtx) != null
+                return true
             }
-        }.getOrDefault(false)
+            if (FirebaseApp.initializeApp(appCtx) != null) {
+                return true
+            }
+            val options = FirebaseOptions.fromResource(appCtx)
+            if (options != null) {
+                FirebaseApp.initializeApp(appCtx, options)
+                return FirebaseApp.getApps(appCtx).isNotEmpty()
+            }
+            false
+        } catch (t: Throwable) {
+            Log.w(TAG, "FirebaseApp initialization failed: ${t.message}", t)
+            false
+        }
     }
 
     fun isAvailable(): Boolean = runCatching {
@@ -59,6 +81,11 @@ object FirebaseAvailability {
         FirebaseApp.getInstance()
         Firebase.auth
     }.getOrNull()
+
+    fun safeAuth(context: Context): FirebaseAuth? {
+        if (!ensureInitialized(context)) return null
+        return runCatching { Firebase.auth }.getOrNull()
+    }
 
     fun safeFirestore(context: Context): FirebaseFirestore? = runCatching {
         if (!ensureInitialized(context)) return null
@@ -75,10 +102,19 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         }.getOrDefault("")
 
         if (!FirebaseAvailability.ensureInitialized(context)) {
+            val hasResources = FirebaseAvailability.hasGoogleServicesResources(context)
             AppCheckDiagnostics.isInitialized = false
-            AppCheckDiagnostics.providerName = "الوضع المحلي (بدون Firebase)"
-            AppCheckDiagnostics.statusNote = "ملف google-services.json غير مضمن — العمل محلياً مفعّل"
-            Log.w(TAG, "FirebaseApp unavailable (google-services.json missing); running in offline-safe mode.")
+            AppCheckDiagnostics.providerName = if (hasResources) {
+                "خطأ في تهيئة Firebase"
+            } else {
+                "الوضع المحلي (بدون Firebase)"
+            }
+            AppCheckDiagnostics.statusNote = if (hasResources) {
+                "تم اكتشاف موارد google-services.json لكن تعذر تهيئة FirebaseApp"
+            } else {
+                "ملف google-services.json غير مضمن — العمل محلياً مفعّل"
+            }
+            Log.w(TAG, "FirebaseApp unavailable (hasResources=$hasResources); running in offline-safe mode.")
             return
         }
 

@@ -67,18 +67,48 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Restore Firebase Config (if secret set)
+      - name: Restore & Verify Firebase Config (google-services.json)
         env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
           MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
         shell: bash
         run: |
-          if [ -n "${GOOGLE_SERVICES_JSON_BASE64:-}" ]; then
-            echo "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n' | base64 -d > app/google-services.json
-            echo "Restored app/google-services.json from GitHub Secret."
-          else
-            echo "No GOOGLE_SERVICES_JSON_BASE64 secret configured (app still runs safely in local mode)."
-          fi
+          python3 - <<'PY'
+          import base64, json, os, sys
+
+          target = "app/google-services.json"
+          raw_secret = (os.environ.get("GOOGLE_SERVICES_JSON") or "").strip()
+          b64_secret = (os.environ.get("GOOGLE_SERVICES_JSON_BASE64") or "").strip()
+          secret_val = raw_secret or b64_secret
+
+          if secret_val:
+              if secret_val.lstrip().startswith("{"):
+                  decoded_bytes = secret_val.encode("utf-8")
+                  src_kind = "raw JSON secret"
+              else:
+                  decoded_bytes = base64.b64decode("".join(secret_val.split()), validate=False)
+                  src_kind = "base64 secret"
+              with open(target, "wb") as f:
+                  f.write(decoded_bytes)
+              print(f"Wrote {target} from {src_kind}.")
+          elif os.path.isfile(target):
+              print(f"Using committed {target}.")
+          else:
+              print(f"ERROR: {target} missing and neither GOOGLE_SERVICES_JSON nor GOOGLE_SERVICES_JSON_BASE64 secret is set.", file=sys.stderr)
+              sys.exit(1)
+
+          with open(target, "r", encoding="utf-8") as f:
+              data = json.load(f)
+          pkgs = [
+              c.get("client_info", {}).get("android_client_info", {}).get("package_name")
+              for c in data.get("client", [])
+          ]
+          if "com.aistudio.siteprogress.kmzpro" not in pkgs:
+              print(f"ERROR: {target} does not contain client for com.aistudio.siteprogress.kmzpro (found: {pkgs})", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {target} for com.aistudio.siteprogress.kmzpro.")
+          PY
           if [ -n "${MAPTILER_API_KEY:-}" ]; then
             echo "MAPTILER_API_KEY=${MAPTILER_API_KEY}" >> .env
             echo "Injected MAPTILER_API_KEY into .env from GitHub Secret."
@@ -120,6 +150,11 @@ jobs:
             --no-daemon --no-configuration-cache --stacktrace \
             -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
             -Dorg.gradle.workers.max=2
+          GS_VALUES="app/build/generated/res/processDebugGoogleServices/values/values.xml"
+          test -s "$GS_VALUES"
+          grep -q "google_app_id" "$GS_VALUES"
+          grep -q "default_web_client_id" "$GS_VALUES"
+          echo "Verified Firebase resources embedded in APK."
 
       - name: Build Signed Release AAB & APK (if signing secrets exist)
         env:

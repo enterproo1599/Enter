@@ -15,6 +15,7 @@ import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -55,6 +56,17 @@ class ExampleRobolectricTest {
     }
 
     @Test
+    fun `google services resources initialize firebase reliably without offline banner`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        assertTrue(FirebaseAvailability.hasGoogleServicesResources(context))
+
+        FirebaseApp.getApps(context).toList().forEach { it.delete() }
+        assertTrue(FirebaseAvailability.ensureInitialized(context))
+        assertTrue(FirebaseAvailability.isAvailable())
+        assertNotNull(FirebaseAvailability.safeAuth(context))
+    }
+
+    @Test
     fun `main activity launches past splash to auth with google primary and code option without direct admin button`() {
         composeRule.mainClock.autoAdvance = true
         composeRule.waitUntil(timeoutMillis = 10_000L) {
@@ -62,6 +74,10 @@ class ExampleRobolectricTest {
                 .fetchSemanticsNodes().isNotEmpty()
         }
 
+        assertTrue(
+            composeRule.onAllNodesWithTag("auth_offline_mode_banner")
+                .fetchSemanticsNodes().isEmpty()
+        )
         assertTrue(
             composeRule.onAllNodesWithTag("direct_admin_signin_button")
                 .fetchSemanticsNodes().isEmpty()
