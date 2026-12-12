@@ -1,0 +1,65 @@
+{
+  "appName": "Pivot",
+  "packageName": "com.aistudio.siteprogress.kmzpro",
+  "outputFile": "Pivot-debug.apk",
+  "totalBytes": 44104320,
+  "sha256": "1219bf86efb032846443632460ce56b8e4df6c40de465f9cd15c81912b9dccee",
+  "chunkSize": 4194304,
+  "parts": [
+    {
+      "file": "pivot_part_01.bin",
+      "bytes": 4194304,
+      "sha256": "e4edb93d84c4c5f292ddbfed167b4258a9ca65fb67c698d60165f53e9f787875"
+    },
+    {
+      "file": "pivot_part_02.bin",
+      "bytes": 4194304,
+      "sha256": "61a767d788fcf96f21c0ba240df3dddb75dbb10a6c54625acb80b864e7853f06"
+    },
+    {
+      "file": "pivot_part_03.bin",
+      "bytes": 4194304,
+      "sha256": "5c8f14904118c31ecf198233f9815541c7df2c32585b5147277685b4e3e5ce89"
+    },
+    {
+      "file": "pivot_part_04.bin",
+      "bytes": 4194304,
+      "sha256": "e51b67cebb5bc7aa2ea13c6df52f263b2b546811a963c7271a58310cb7e56b22"
+    },
+    {
+      "file": "pivot_part_05.bin",
+      "bytes": 4194304,
+      "sha256": "bba7a532c9405b9c608b42bbc24c5ac0f3bc8df3037a3b9abe3fc53e42807ce6"
+    },
+    {
+      "file": "pivot_part_06.bin",
+      "bytes": 4194304,
+      "sha256": "777e1c45184f96da275506d0e8e2a47f6f5ebfdd46bb475fef14af157545ee87"
+    },
+    {
+      "file": "pivot_part_07.bin",
+      "bytes": 4194304,
+      "sha256": "23b3273c1a46bbd875bb3a3fec7aa10b60af2326027fb9dc8c9b0112c393af0c"
+    },
+    {
+      "file": "pivot_part_08.bin",
+      "bytes": 4194304,
+      "sha256": "fde708aae557e66a5b58bd322683935100dd261617cbaf3c94257f36e97cf5f7"
+    },
+    {
+      "file": "pivot_part_09.bin",
+      "bytes": 4194304,
+      "sha256": "bff4b773a16f5e4fb23c886bed1085becef9dc1ed82fb101df98aed554a8184a"
+    },
+    {
+      "file": "pivot_part_10.bin",
+      "bytes": 4194304,
+      "sha256": "d468006b63c6af59eefde24ad8edffdf35d35e541b14209713f4722f3b6cde11"
+    },
+    {
+      "file": "pivot_part_11.bin",
+      "bytes": 2161280,
+      "sha256": "6a5f03c28a4974816103314271f6cbd9cdd6ca9c6cd6227115fbd4191885143d"
+    }
+  ]
+}

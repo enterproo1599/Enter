@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحميل تطبيق Pivot | شركة تنمية الريف المصري الجديد</title>
+  <style>
+    :root {
+      --bg: #07131c;
+      --surface: #0f212e;
+      --surface-alt: #152d3d;
+      --border: rgba(148, 197, 224, 0.16);
+      --primary: #14b88a;
+      --primary-hover: #0ea57a;
+      --accent: #38bdf8;
+      --text: #f1f7fa;
+      --muted: #9eb4c2;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0e2d3f 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(20, 184, 138, 0.28);
+    }
+    .brand-title h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .brand-title p {
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+    .download-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .meta-item {
+      background: rgba(7, 19, 28, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .meta-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      text-align: right;
+      word-break: break-word;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #032119;
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-secondary {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .status-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .local-box {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .local-box code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--accent);
+      direction: ltr;
+      display: inline-block;
+    }
+    .credits {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="brand-row">
+      <div class="logo-badge" aria-hidden="true">P</div>
+      <div class="brand-title">
+        <h1>تطبيق Pivot الهندسي</h1>
+        <p>شركة تنمية الريف المصري الجديد</p>
+      </div>
+    </div>
+
+    <p class="subtitle">
+      منصة الإشراف الهندسي ومتابعة تنفيذ الطرق والأحواض واستلامات المقاولين وملفات KMZ والخرائط والمزامنة السحابية الحية.
+    </p>
+
+    <section class="download-card">
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">النسخة الحالية</span>
+          <span class="meta-value" id="release-version">latest</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">حجم الملف</span>
+          <span class="meta-value" id="release-size">~43 MB</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">المعرّف</span>
+          <span class="meta-value">com.aistudio.siteprogress.kmzpro</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">تاريخ التحديث</span>
+          <span class="meta-value" id="release-date">تلقائي عبر CI</span>
+        </div>
+      </div>
+
+      <a
+        id="direct-download-btn"
+        class="btn-primary"
+        href="https://github.com/enterproo1599/New-/releases/latest/download/Pivot-debug.apk"
+      >
+        تحميل Pivot-debug.apk الآن
+      </a>
+
+      <div class="secondary-links">
+        <a
+          class="btn-secondary"
+          href="https://github.com/enterproo1599/New-/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          صفحة الإصدارات (GitHub Releases)
+        </a>
+        <a
+          class="btn-secondary"
+          href="https://github.com/enterproo1599/New-/actions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          حالة البناء (GitHub Actions)
+        </a>
+      </div>
+
+      <p class="status-note" id="api-status">
+        يتم تحديث الرابط تلقائياً بعد كل رفع على فرع main مع دمج خدمات Google وMapTiler.
+      </p>
+    </section>
+
+    <div class="local-box">
+      <strong>التجميع المحلي من أجزاء المشروع:</strong>
+      في حال تنزيل ملفات المشروع كاملةً بدون إنترنت، افتح مجلد <code>releases/</code> وشغّل
+      <code>assemble_apk.bat</code> (لويندوز) أو <code>assemble_apk.sh</code> (للينكس/ماك)
+      أو <code>python3 assemble_apk.py</code> لإعادة تكوين <code>Pivot-debug.apk</code> مع التحقق من بصمة SHA-256.
+    </div>
+
+    <footer class="credits">
+      OFFICE OF PROF. DR. HASSAN MAHDY &bull; ENG. AMR HUSSEIN EISSA &bull; 01032258579
+    </footer>
+  </main>
+
+  <script>
+    (async function loadLatestRelease() {
+      const apiUrl = "https://api.github.com/repos/enterproo1599/New-/releases/latest";
+      try {
+        const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) return;
+        const data = await res.json();
+        const apkAsset = (data.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+        if (apkAsset) {
+          document.getElementById("direct-download-btn").href = apkAsset.browser_download_url;
+          const mb = (apkAsset.size / (1024 * 1024)).toFixed(1) + " MB";
+          document.getElementById("release-size").textContent = mb;
+        }
+        if (data.tag_name) {
+          document.getElementById("release-version").textContent = data.tag_name;
+        }
+        if (data.published_at) {
+          document.getElementById("release-date").textContent = data.published_at.slice(0, 10);
+        }
+        document.getElementById("api-status").textContent =
+          "تم التحقق من توفر أحدث إصدار APK مباشرة من GitHub Releases.";
+      } catch (_) {
+        // Fallback links already point to /releases/latest
+      }
+    })();
+  </script>
+</body>
+</html>
